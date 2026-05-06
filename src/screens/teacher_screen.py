@@ -9,6 +9,7 @@ from src.components.dialog_share_subject import share_subject_dialog
 from src.components.dialog_add_photo import add_photos_dialog
 from src.pipeline.face_pipeline import predict_attendance
 from src.components.dialog_attendance_results import attendance_result_dialog
+from src.components.dialog_voice_attendance import voice_attendance_dialog
 from datetime import datetime
 import numpy as np
 import pandas as pd
@@ -165,8 +166,11 @@ def teacher_tab_take_attendance():
 
                 attendance_result_dialog(pd.DataFrame(results), attendance_to_log)        
 
-    # with c3:
-    #     if st.button('Use Voice Attendance', type='primary', width='stretch', icon=':material/mic:'):
+    with c3:
+        if st.button('Use Voice Attendance', type='primary', width='stretch', icon=':material/mic:'):
+            voice_attendance_dialog(selected_subject_id)
+
+            
             
 
 
